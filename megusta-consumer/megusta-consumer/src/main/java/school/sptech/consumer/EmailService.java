@@ -1,3 +1,4 @@
+
 package school.sptech.consumer;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -15,22 +16,27 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmailService {
 
-    static final String ASSUNTO = "Alerta de estoque MeGusta";
+    static final String ASSUNTO = "Alerta de estoque baixo - MeGusta";
 
     private final JavaMailSender mailSender;
     private final String remetente;
 
-    public EmailService(JavaMailSender mailSender, @Value("${megusta.mail.from}") String remetente) {
+    public EmailService(
+            JavaMailSender mailSender,
+            @Value("${megusta.mail.from}") String remetente
+    ) {
         this.mailSender = mailSender;
         this.remetente = remetente;
     }
 
-    public void enviar(String email, String resumo) {
+    public void enviar(String email, String corpoEmail) {
+
         SimpleMailMessage mensagem = new SimpleMailMessage();
+
         mensagem.setFrom(remetente);
         mensagem.setTo(email);
         mensagem.setSubject(ASSUNTO);
-        mensagem.setText(resumo);
+        mensagem.setText(corpoEmail);
 
         mailSender.send(mensagem);
     }
